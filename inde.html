@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GXOKER စနစ်သစ် UBT မေးခွန်းအတန်း</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@400;700&family=Pyidaungsu:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #00d2ff; --secondary: #3a7bd5; --success: #00ff87; --danger: #ff0055; --dark: #0f172a; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Montserrat', 'Pyidaungsu', sans-serif; }
+        body { background: var(--dark); margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; color: #fff; }
+
+        /* 🚂 Marquee Effect */
+        .train-container { background: #ffd700; color: #000; height: 32px; display: flex; align-items: center; border-bottom: 2px solid #000; overflow: hidden; position: relative; z-index: 100; flex-shrink: 0; }
+        .train-text { position: absolute; white-space: nowrap; animation: trainRun 12s linear infinite; font-weight: 800; font-size: 14px; text-transform: uppercase; }
+        @keyframes trainRun { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* 🔥 Cyberpunk Login Style */
+        #login-screen { position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 15px; }
+        .login-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(15px); width: 100%; max-width: 550px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px rgba(0,0,0,0.5); overflow: hidden; }
+        .login-header { background: linear-gradient(90deg, var(--primary), var(--secondary)); padding: 25px; text-align: center; font-family: 'Orbitron', sans-serif; font-weight: bold; font-size: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .login-split { display: flex; flex-wrap: wrap; padding: 20px; gap: 20px; }
+        .login-left { flex: 1.2; min-width: 250px; }
+        .login-right { flex: 0.8; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px; border: 1px dashed rgba(255,255,255,0.2); }
+        
+        .profile-preview { width: 120px; height: 140px; border-radius: 12px; border: 2px solid var(--primary); object-fit: cover; background: #1e293b; margin-bottom: 15px; box-shadow: 0 0 15px rgba(0, 210, 255, 0.4); }
+        .u-input { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; margin: 8px 0 15px; outline: none; transition: 0.3s; }
+        .u-input:focus { border-color: var(--primary); background: rgba(255,255,255,0.1); }
+        .upload-label { background: var(--secondary); color: white; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: bold; transition: 0.3s; }
+        .btn-start { background: linear-gradient(90deg, #00ff87, #60efff); color: #000; border: none; padding: 20px; cursor: pointer; font-weight: 800; font-size: 18px; width: 100%; text-transform: uppercase; transition: 0.4s; }
+        .btn-start:hover { letter-spacing: 2px; filter: brightness(1.1); }
+
+        /* 🏛 Exam Screen */
+        #exam-screen { display: none; flex-direction: column; height: 100dvh; background: #fff; color: #000; }
+        .ubt-header { display: flex; background: #1e293b; color: #fff; height: 48px; flex-shrink: 0; }
+        .h-box { flex: 1; border-right: 1px solid #334155; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px; }
+
+        .main-view { display: flex; flex: 1; overflow: hidden; padding: 10px; gap: 10px; }
+        .glow-wrap { position: relative; flex: 1; display: flex; flex-direction: column; border-radius: 20px; padding: 3px; background: #f1f5f9; overflow: hidden; }
+        .glow-wrap::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 0deg, transparent, var(--primary), var(--secondary), transparent 60%); animation: rotateGlow 4s linear infinite; }
+        @keyframes rotateGlow { 100% { transform: rotate(360deg); } }
+        
+        .q-pane { position: relative; z-index: 1; flex: 1; padding: 20px; overflow-y: auto; border-radius: 17px; background: white; }
+        .a-pane { position: relative; z-index: 1; flex: 1; padding: 15px; overflow-y: auto; background: #fff; border-radius: 17px; display: flex; flex-direction: column; gap: 10px; }
+
+        .ans-item { display: flex; align-items: center; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: 0.2s; }
+        .ans-item.selected { background: #3a7bd5; border-color: #00d2ff; color: #fff; }
+        .ans-num { width: 28px; height: 28px; border: 2px solid #475569; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; flex-shrink: 0; font-weight: bold; }
+
+        .ubt-footer { display: flex; height: 55px; background: #0f172a; flex-shrink: 0; }
+        .f-btn { flex: 1; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; font-size: 13px; border-right: 1px solid #1e293b; }
+
+        /* 📋 Result Certificate */
+        #result-screen { position: fixed; inset: 0; background: #0f172a; z-index: 7000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .cert-card { background: #fff; padding: 30px; border-radius: 30px; width: 100%; max-width: 450px; text-align: center; color: #000; box-shadow: 0 20px 60px rgba(0,0,0,0.4); border-top: 10px solid var(--secondary); }
+        .res-photo { width: 110px; height: 130px; border-radius: 12px; border: 3px solid var(--secondary); object-fit: cover; margin-bottom: 10px; }
+        .stamp { font-size: 50px; font-weight: 900; margin: 10px 0; font-family: 'Orbitron', sans-serif; letter-spacing: 5px; }
+        .pass { color: var(--success); }
+        .fail { color: var(--danger); }
+        .review-box { margin-top: 20px; text-align: left; max-height: 180px; overflow-y: auto; border: 1px solid #e2e8f0; padding: 15px; border-radius: 15px; font-size: 14px; background: #f8fafc; }
+
+        @media (max-width: 768px) { .main-view { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="login-header">GXOKER စနစ်သစ် UBT မေးခွန်းအတန်း </div>
+            <div class="login-split">
+                <div class="login-left">
+                    <label style="font-size:11px; font-weight:bold; color:var(--primary);">FULL NAME</label>
+                    <input type="text" id="c-name" class="u-input" placeholder="Enter name">
+                    <label style="font-size:11px; font-weight:bold; color:var(--primary);">JOB SECTOR</label>
+                    <select id="c-job" class="u-input">
+                        <option>Manufacturing (ကုန်ထုတ်)</option>
+                        <option>Agriculture (စိုက်မွေး)</option>
+                        <option>Construction (ဆောက်လုပ်ရေး)</option>
+                        <option>Fishery (ရေလုပ်ငန်း)</option>
+                      <option>Service (ဝန်ဆောင်မှု)</option>
+                    </select>
+                </div>
+                <div class="login-right">
+                    <img id="img-prev" src="https://i.imgur.com/edHMTVH.jpeg" class="profile-preview">
+                    <label for="file-input" class="upload-label">မိမိပုံတင်ပါ</label>
+                    <input type="file" id="file-input" accept="image/*" style="display:none;">
+                </div>
+            </div>
+            <button id="start-btn" class="btn-start">CONFIRM & START</button>
+        </div>
+    </div>
+
+    <div id="exam-screen">
+        <div class="ubt-header">
+            <div class="h-box" id="d-name">NAME</div>
+            <div class="h-box" id="d-job">SECTOR</div>
+            <div class="h-box">REM: <span id="rem-count">20</span></div>
+            <div class="h-box" id="timer-val" style="color:var(--primary);">20:00</div>
+        </div>
+        <div class="train-container">
+            <div class="train-text">Gxoker စနစ်သစ် UBT ——— Eps စာမေးပွဲတွင် အောင်မြင်ကြပါစေ ——— GXOKER စနစ်သစ် UBT မေးခွန်းအတန်း</div>
+        </div>
+        <div class="main-view">
+            <div class="glow-wrap"><div class="q-pane" id="q-pane-scroll"><div id="q-content"></div></div></div>
+            <div class="glow-wrap"><div class="a-pane" id="ans-list"></div></div>
+        </div>
+        <div class="ubt-footer">
+            <div class="f-btn" onclick="step(-1)">PREVIOUS</div>
+            <div class="f-btn" onclick="openGrid()" style="color:var(--primary);">LIST</div>
+            <div class="f-btn" onclick="step(1)">NEXT</div>
+            <div class="f-btn" id="sub-btn" style="background:var(--danger);">FINISH</div>
+        </div>
+    </div>
+
+    <div id="result-screen">
+        <div class="cert-card">
+            <img id="r-photo" class="res-photo" src="">
+            <div style="font-size: 20px; font-weight: bold; color: #1e293b;" id="r-name">NAME</div>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+            <div id="pass-fail-tag" class="stamp">PASS</div>
+            <div style="font-size: 45px; font-weight: bold; color: #0f172a;" id="res-score">0</div>
+            <div id="r-stats" style="font-weight: bold; color: #64748b;">Correct: 0/20</div>
+            <div class="review-box" id="review-content"></div>
+            <button class="btn-start" style="margin-top:20px; border-radius:15px; padding: 15px;" onclick="location.reload()">RE-TAKE TEST</button>
+        </div>
+    </div>
+
+<script>
+    const questions = [
+        { q: "다음 그림을 보고 맞는 단어나 문장을 고르십시오.", img: "https://i.imgur.com/GCmXk9o.jpeg", a: ["비닐봉투에 물건을 가득 담고 있습니다.", "종이 박스를 테이프로 포장하고 있습니다.", "환경 보호를 위해 장바구니(에코백)를 사용합니다.", "일회용 컵에 담긴 커피를 마시고 있습니다."], c: 2 },
+        { q: "다음 그림을 보고 맞는 단어나 문장을 고르십시오.", img: "https://i.imgur.com/CSubemx.jpeg", a: ["태풍이 오고 있으니 창문을 닫으십시오.", "폭염 주의보가 발령되었으니 야외 활동을 자제하십시오.", "폭설로 인해 도로가 통제되고 있습니다.", "미세먼지 농도가 낮아져서 공기가 깨끗합니다."], c: 1 },
+        { q: "다음 표지판의 의미로 맞는 것을 고르십시오.", img: "https://i.imgur.com/qrfmM7U.jpeg", a: ["전기 제품을 새로 사십시오.", "빈 방의 전등은 반드시 끄고 나갑시다.", "전기가 위험하니 가까이 가지 마십시오.", "전기를 사용하려면 돈을 내야 합니다."], c: 1 },
+        { q: "다음 표지판의 의미로 맞는 것을 고르십시오.", img: "https://i.imgur.com/15UudeR.jpeg", a: ["페트병을 물로 깨끗이 씻어서 버리십시오.", "투명한 병과 색깔 있는 병을 같이 버리십시오.", "페트병의 비닐 라벨을 떼고 분리해서 배출하십시오.", "병 안에 담배꽁초를 넣어서 버리십시오."], c: 2 },
+        { q: "빈칸에 들어갈 가장 알맞은 것을 고르십시오.<br><br>지구가 점점 뜨거워지는 ______ 현상 때문에 전 세계적으로 가뭄과 홍수 같은 이상 기후가 자주 발생하고 있습니다.", a: ["일교차", "온난화", "대기오염", "저출산"], c: 1 },
+        { q: "빈칸에 들어갈 가장 알맞은 것을 고르십시오.<br><br>한국의 여름은 매우 덥기 때문에 에어컨을 너무 세게 틀면 ______ 비용이 많이 나올 수 있어 주의해야 합니다.", a: ["수도", "가스", "전기", "교통"], c: 2 },
+        { q: "다음 단어와 관계있는 것은 무엇입니까?<br><br>[태양광, 풍력, 수력, 지열]", a: ["지하 자원", "화석 연료", "재생 에너지", "해양 스포츠"], c: 2 },
+        { q: "다음 단어의 비슷한 말은 무엇입니까?<br><br>[절약하다]", a: ["낭비하다", "아껴 쓰다", "공유하다", "배출하다"], c: 1 },
+        { q: "다음 안내판의 설명으로 맞는 것은 무엇입니까?", img: "https://i.imgur.com/aRRnBce.jpeg", a: ["에너지를 많이 쓸수록 포인트를 줍니다.", "전기와 수도 사용량을 줄이면 현금처럼 쓰는 포인트를 줍니다.", "포인트는 외국인 근로자에게 주지 않습니다.", "이 제도는 겨울에만 참여할 수 있습니다."], c: 1 },
+        { q: "다음 그래프를 보고 맞지 않는 것을 고르십시오.", img: "https://i.imgur.com/J20sRIY.jpeg", a: ["분리배출 종류가 많아서 힘들다는 의견이 가장 많습니다.", "장소가 멀어서 불편하다는 사람이 두 번째로 많습니다.", "분리배출 방법이 복잡하다는 의견이 절반이 넘습니다.", "기타 의견은 전체의 10%를 차지합니다."], c: 2 },
+        { q: "빈칸에 들어갈 가장 알맞은 것을 고르십시오.<br><br>배달 음식을 시킬 때 ______ 수저나 포크를 받지 않겠다고 선택하면 쓰레기를 줄이는 데 도움이 됩니다.", a: ["플라스틱", "일회용", "금속", "나무"], c: 1 },
+        { q: "빈칸에 들어갈 가장 알맞은 것을 고르십시오.<br><br>물건을 살 때 유통기한이 ______ 상품을 고르면 나중에 상해서 버리는 일을 막을 수 있습니다.", a: ["짧은", "지난", "넉넉한", "화려한"], c: 2 },
+        { q: "빈칸에 들어갈 가장 알맞은 것을 고르십시오.<br><br>가전제품을 사용하지 않을 때 _______을/를 뽑아 두면 대기 전력을 차단하여 에너지를 절약할 수 있습니다.", a: ["전등", "플러그", "배터리", "리모컨"], c: 1 },
+        { q: "빈칸에 들어갈 가장 알맞은 것을 고르십시오.<br><br>봄철에는 황사와 ________때문에 공기의 질이 나빠지므로 외출할 때 반드시 보건용 마스크를 착용해야 합니다.", a: ["소나기", "미세먼지", "무지개", "단풍"], c: 1 },
+        { q: "다음 글을 읽고 무엇에 대한 글인지 고르십시오.<br><br>기온이 1도 올라갈 때마다 에어컨 사용량이 급증하여 전력 부족 문제가 생길 수 있습니다. 여름철 실내 적정 온도를 26도로 유지하고 선풍기를 함께 사용하면 시원하면서도 전기를 아낄 수 있습니다.", a: ["에어컨 수리 방법", "여름철 효율적인 냉방 방법", "선풍기 청소 요령", "겨울철 난방비 절약"], c: 1 },
+        { q: "다음 글을 읽고 무엇에 대한 글인지 고르십시오.<br><br>북극의 빙하가 녹으면서 북극곰의 서식지가 사라지고 있습니다. 이는 인간이 내뿜는 이산화탄소로 인해 지구가 따뜻해졌기 때문입니다. 우리 모두 탄소 배출을 줄이기 위해 노력해야 합니다.", a: ["북극곰의 사냥 습성", "지구 온난화의 심각성", "빙하의 생성 과정", "동물원 관람 안내"], c: 1 },
+        { q: "다음 글을 읽고 무엇에 대한 글인지 고르십시오.<br><br>최근 한국에서는 '제로 웨이스트(Zero Waste)' 운동이 유행입니다. 쓰레기를 전혀 만들지 않는 것은 어렵지만, 포장이 없는 물건을 사고 리필 스테이션을 이용하는 등 쓰레기를 최소화하려는 노력이 확산되고 있습니다.", a: ["쓰레기를 줄이기 위한 실천 노력", "최신 패션 트렌드 소개", "유명한 쇼핑몰 위치", "한국의 배달 문화 장점"], c: 0 },
+        { q: "다음 글을 읽고 내용과 같은 것을 고르십시오.<br><br>헌 옷이나 신발은 일반 쓰레기 봉투에 버리지 말고 동네 곳곳에 설치된 '의류 수거함'에 넣어야 합니다. 이렇게 모인 옷들은 세탁과 수선을 거쳐 필요한 사람들에게 전달되거나 재활용됩니다.", a: ["헌 옷은 반드시 종량제 봉투에 담아 버려야 합니다.", "의류 수거함에 버린 옷은 다시 사용될 수 있습니다.", "신발은 의류 수거함에 넣으면 안 됩니다.", "수거함에 넣은 옷은 모두 불태워 버립니다."], c: 1 },
+        { q: "다음 글을 읽고 내용과 같은 것을 고르십시오.<br><br>종이컵 대신 개인 텀블러를 사용하는 손님에게 가격을 할인해 주는 카페가 늘고 있습니다. 작지만 꾸준한 실천이 환경을 살리는 큰 힘이 됩니다. 또한 빨대 사용을 줄이는 것도 중요한 환경 보호 활동 중 하나입니다.", a: ["텀블러를 사용하면 커피 가격이 더 비싸집니다.", "카페에서는 반드시 종이컵만 사용해야 합니다.", "개인 컵을 사용하면 환경도 지키고 돈도 아낄 수 있습니다.", "빨대는 환경에 아무런 영향을 주지 않습니다."], c: 2 },
+        { q: "다음 글을 읽고 내용과 같은 것을 고르십시오.<br><br>빗물 저금통은 비가 올 때 지붕을 타고 내려오는 물을 모아 두는 시설입니다. 이렇게 모은 물은 화단에 물을 주거나 청소를 할 때 유용하게 사용할 수 있습니다. 수돗물 사용량을 줄여 물 부족 문제를 해결하는 데 도움이 됩니다.", a: ["빗물 저금통은 돈을 모으는 통입니다.", "빗물은 깨끗하지 않아서 절대 사용할 수 없습니다.", "모아 둔 빗물을 사용하면 수돗물을 아낄 수 있습니다.", "비가 올 때만 청소를 해야 합니다."], c: 2 }
+    ];
+
+    let idx = 0, userAns = Array(20).fill(null), clock = 1200, timerId, userPhoto = "https://i.imgur.com/edHMTVH.jpeg";
+
+    document.getElementById('file-input').onchange = function(e) {
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (event) => { userPhoto = event.target.result; document.getElementById('img-prev').src = userPhoto; };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    };
+
+    document.getElementById('start-btn').onclick = () => {
+        const nameInput = document.getElementById('c-name').value;
+        if(!nameInput) return alert("Please enter your name!");
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('exam-screen').style.display = 'flex';
+        document.getElementById('d-name').innerText = nameInput.toUpperCase();
+        document.getElementById('d-job').innerText = document.getElementById('c-job').value;
+        render();
+        timerId = setInterval(() => {
+            clock--;
+            let m = Math.floor(clock/60), s = clock%60;
+            document.getElementById('timer-val').innerText = `${m}:${s<10?'0':''}${s}`;
+            if(clock <= 0) finish();
+        }, 1000);
+    };
+
+    function render() {
+        const qData = questions[idx];
+        document.getElementById('q-content').innerHTML = `
+            <div style="font-size:18px; color:var(--secondary); font-weight:bold;">[Question ${idx + 1}]</div>
+            <div style="font-size:19px; margin: 15px 0; line-height:1.6; color:#000;">${qData.q}</div>
+            ${qData.img ? `<img src="${qData.img}" style="max-width:100%; border-radius:12px; border:1px solid #ddd; margin-bottom:15px;">` : ''}`;
+        
+        document.getElementById('ans-list').innerHTML = qData.a.map((opt, i) => `
+            <div class="ans-item ${userAns[idx] === i ? 'selected' : ''}" onclick="pick(${i})">
+                <div class="ans-num">${i+1}</div><div class="ans-text">${opt}</div>
+            </div>`).join('');
+        document.getElementById('rem-count').innerText = 20 - userAns.filter(a => a !== null).length;
+    }
+
+    window.pick = (i) => { userAns[idx] = i; render(); };
+    window.step = (d) => { if(idx+d >= 0 && idx+d < questions.length) { idx += d; render(); } };
+
+    function finish() {
+        clearInterval(timerId);
+        let correct = userAns.filter((ans, i) => ans === questions[i].c).length;
+        let score = correct * 5;
+        const studentName = document.getElementById('c-name').value;
+
+        // 🟢 Google Form Submission (ဆရာ့ Form Link ကိုသုံးထားသည်)
+        // Entry ID များမှာ ပုံမှန်အားဖြင့် entry.xxxx ဖြစ်သော်လည်း ဤနေရာတွင် Link အားဖြင့် တိုက်ရိုက်ပို့ရန် Form ID သာလိုအပ်သည်
+        const formActionURL = "https://docs.google.com/forms/d/e/1FAIpQLScfTOcEYOlbAe0hW6KjFWtc5NEX02i5sxF8jdAXr3ftJcqKgQ/formResponse";
+        
+        // Form Data များ (Entry IDs များသိလျှင် ပိုတိကျပါသည်၊ လက်ရှိတွင် URL သို့ query ပို့ခြင်းဖြစ်သည်)
+        const formData = new FormData();
+        // နမူနာ Entry ID များ (အမှန်တကယ် ID များသိလျှင် အောက်ပါတို့ကို ပြောင်းပေးပါ)
+        formData.append("entry.111111111", studentName); 
+        formData.append("entry.222222222", score);
+
+        fetch(formActionURL, { method: "POST", body: formData, mode: "no-cors" });
+
+        document.getElementById('r-name').innerText = studentName.toUpperCase();
+        document.getElementById('r-photo').src = userPhoto;
+        document.getElementById('res-score').innerText = score;
+        document.getElementById('r-stats').innerText = `Correct: ${correct} / 20`;
+
+        const tag = document.getElementById('pass-fail-tag');
+        if(score >= 80) { tag.innerText = "PASS"; tag.className = "stamp pass"; }
+        else { tag.innerText = "FAIL"; tag.className = "stamp fail"; }
+
+        document.getElementById('review-content').innerHTML = questions.map((q, i) => `
+            <div style="padding:10px; border-bottom:1px solid #eee; font-size:13px; color:${userAns[i] === q.c ? '#28a745' : '#dc3545'}">
+                Q${i+1}: ${userAns[i] === q.c ? '✓ Correct' : '✗ Wrong (Ans: ' + (q.c + 1) + ')'}
+            </div>`).join('');
+
+        document.getElementById('exam-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'flex';
+    }
+
+    window.openGrid = () => {
+        let gridHtml = userAns.map((ans, i) => `
+            <div onclick="idx=${i};render();closeGrid();" style="padding:12px; border:1px solid #ddd; border-radius:8px; text-align:center; background:${ans!==null?'#3a7bd5':'#fff'}; color:${ans!==null?'#fff':'#000'}; font-weight:bold; cursor:pointer;">${i+1}</div>
+        `).join('');
+        const popup = document.createElement('div');
+        popup.id = "grid-popup";
+        popup.style = "position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:8000; display:flex; align-items:center; justify-content:center; padding:20px;";
+        popup.innerHTML = `<div style="background:#fff; padding:20px; border-radius:20px; width:100%; max-width:350px;">
+            <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; margin-bottom:20px;">${gridHtml}</div>
+            <button onclick="closeGrid()" style="width:100%; padding:15px; border-radius:10px; border:none; background:var(--dark); color:#fff; font-weight:bold;">CLOSE</button>
+        </div>`;
+        document.body.appendChild(popup);
+    };
+    window.closeGrid = () => { document.getElementById('grid-popup').remove(); };
+    document.getElementById('sub-btn').onclick = () => { if(confirm("End test and submit results?")) finish(); };
+</script>
+</body>
+  </html>
+  
